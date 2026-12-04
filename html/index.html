@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="HTML course topics and practice tasks for Laxman Sir's Web Technology class."
+  >
+
+  <title>HTML Course | Web Technology</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --page-bg: #f7f9fc;
+      --surface: #ffffff;
+      --soft-blue: #eff6ff;
+      --text: #172554;
+      --muted: #526079;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --border: #dce5f2;
+      --shadow: 0 10px 26px rgb(23 37 84 / 7%);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background: var(--page-bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      color: #ffffff;
+      background: var(--accent-dark);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Header and navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgb(255 255 255 / 96%);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      display: flex;
+      min-height: 70px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #6d5ce8);
+      border-radius: 12px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero section */
+
+    .hero {
+      padding: 60px 0;
+      background: linear-gradient(125deg, #e7f0ff, #f1edff);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb {
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      color: #1d4ed8;
+      background: #ffffff;
+      border: 1px solid #cfe0ff;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+    }
+
+    .hero-description {
+      max-width: 700px;
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: var(--accent);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: #ffffff;
+      border-color: var(--border);
+    }
+
+    /* Main content and section headings */
+
+    main {
+      padding: 48px 0 70px;
+    }
+
+    .section {
+      margin-top: 58px;
+    }
+
+    .section:first-child {
+      margin-top: 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 23px;
+    }
+
+    .section-kicker {
+      margin: 0 0 5px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .section-heading > p:last-child {
+      margin: 9px 0 0;
+      color: var(--muted);
+    }
+
+    /* Clickable topic cards */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .topic-card,
+    .task-card {
+      display: flex;
+      min-height: 215px;
+      flex-direction: column;
+      padding: 22px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgb(23 37 84 / 4%);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+                  border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .topic-card:hover,
+    .task-card:hover {
+      transform: translateY(-4px);
+      background: #fbfdff;
+      border-color: #9fc1ff;
+      box-shadow: var(--shadow);
+    }
+
+    .topic-card:focus-visible,
+    .task-card:focus-visible,
+    .button:focus-visible,
+    .nav-links a:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      background: var(--soft-blue);
+      border-radius: 14px;
+      font-size: 1.5rem;
+    }
+
+    .card-number {
+      color: #8290a8;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .topic-card h3,
+    .task-card h3 {
+      margin: 15px 0 7px;
+      font-size: 1.15rem;
+    }
+
+    .topic-card p,
+    .task-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* Topic details on the same page */
+
+    .details-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .topic-detail {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 0 4px 14px rgb(23 37 84 / 3%);
+      scroll-margin-top: 90px;
+    }
+
+    .topic-detail:target {
+      border-color: #7baaff;
+      box-shadow: 0 0 0 4px rgb(37 99 235 / 10%);
+    }
+
+    .detail-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 10px;
+    }
+
+    .detail-heading .card-icon {
+      flex: 0 0 48px;
+    }
+
+    .detail-heading h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .topic-detail > p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .detail-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 24px;
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .back-to-topics {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-to-topics:hover {
+      text-decoration: underline;
+    }
+
+    /* Practice task cards and task details */
+
+    .task-card {
+      min-height: 200px;
+    }
+
+    .task-level {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 9px;
+      color: #36518a;
+      background: #eff6ff;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .task-detail {
+      margin-top: 15px;
+      padding: 22px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #6366f1;
+      border-radius: 13px;
+      scroll-margin-top: 90px;
+    }
+
+    .task-detail:target {
+      box-shadow: 0 0 0 4px rgb(37 99 235 / 10%);
+    }
+
+    .task-detail h3 {
+      margin: 0 0 8px;
+    }
+
+    .task-detail p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .task-detail ol {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    /* Other subject links */
+
+    .other-subjects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .subject-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .subject-link:hover {
+      transform: translateY(-3px);
+      border-color: #9fc1ff;
+    }
+
+    .subject-link strong {
+      display: block;
+    }
+
+    .subject-link small {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .subject-arrow {
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    /* Footer */
+
+    .site-footer {
+      padding: 24px 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-content p {
+      margin: 0;
+    }
+
+    .footer-content a {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 850px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 13px;
+        padding-bottom: 13px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 42px 0;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      main {
+        padding-top: 34px;
+      }
+
+      .section {
+        margin-top: 45px;
+      }
+
+      .card-grid,
+      .other-subjects {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-card,
+      .task-card {
+        min-height: 190px;
+      }
+
+      .detail-list {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-detail {
+        padding: 19px;
+      }
+
+      .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to HTML course content</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span>Web Technology</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../index.html">Course home</a>
+        <a href="#html-topics">HTML topics</a>
+        <a href="#practice">Tasks</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href="../index.html">Course home</a> / HTML
+      </p>
+
+      <span class="eyebrow">Subject 01 · Web Technology</span>
+
+      <h1>HTML Course</h1>
+
+      <p class="hero-description">
+        Learn how to structure web pages using HTML. Choose a topic card to
+        jump to its details on this page, or choose a task card to see its
+        instructions.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button button-primary" href="#html-topics">
+          Browse HTML topics <span aria-hidden="true">↓</span>
+        </a>
+        <a class="button button-secondary" href="#practice">
+          View practice tasks
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="main-content">
+    <!-- Clickable topic cards -->
+    <section class="section" id="html-topics">
+      <div class="section-heading">
+        <p class="section-kicker">Course outline</p>
+        <h2>Explore HTML topics</h2>
+        <p>
+          Click any card to jump to that topic’s details below. All links stay
+          on this HTML course page.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <a class="topic-card" href="#document-structure">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">🏗️</span>
+            <span class="card-number">TOPIC 01</span>
+          </div>
+          <h3>Document Structure</h3>
+          <p>Learn the main parts of an HTML document.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="topic-card" href="#text-headings">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">🔤</span>
+            <span class="card-number">TOPIC 02</span>
+          </div>
+          <h3>Text and Headings</h3>
+          <p>Organize page text into clear sections.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="topic-card" href="#links-navigation">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">🔗</span>
+            <span class="card-number">TOPIC 03</span>
+          </div>
+          <h3>Links and Navigation</h3>
+          <p>Connect pages, files, and page sections.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="topic-card" href="#images-media">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">🖼️</span>
+            <span class="card-number">TOPIC 04</span>
+          </div>
+          <h3>Images and Media</h3>
+          <p>Add images and other media with useful descriptions.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="topic-card" href="#lists-tables">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">📋</span>
+            <span class="card-number">TOPIC 05</span>
+          </div>
+          <h3>Lists and Tables</h3>
+          <p>Present grouped information in an organized way.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="topic-card" href="#forms">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">📝</span>
+            <span class="card-number">TOPIC 06</span>
+          </div>
+          <h3>Forms and Inputs</h3>
+          <p>Create fields for collecting information from users.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="topic-card" href="#semantic-html">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">🧭</span>
+            <span class="card-number">TOPIC 07</span>
+          </div>
+          <h3>Semantic HTML</h3>
+          <p>Use elements that describe the purpose of page content.</p>
+          <span class="card-action">View topic <span aria-hidden="true">↓</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Topic details: card links jump to these sections on this page -->
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Topic details</p>
+        <h2>HTML lesson notes</h2>
+        <p>
+          Use these lists as a guide while studying your class notes and
+          examples.
+        </p>
+      </div>
+
+      <div class="details-list">
+        <article class="topic-detail" id="document-structure">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">🏗️</span>
+            <h3>HTML Document Structure</h3>
+          </div>
+          <p>
+            A webpage starts with a document structure that tells the browser
+            how to read and display the page.
+          </p>
+          <ul class="detail-list">
+            <li>Doctype declaration</li>
+            <li>HTML root element</li>
+            <li>Head and body sections</li>
+            <li>Page title and metadata</li>
+            <li>Character encoding</li>
+            <li>Viewport settings</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+
+        <article class="topic-detail" id="text-headings">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">🔤</span>
+            <h3>Text and Headings</h3>
+          </div>
+          <p>
+            Headings and text elements help organize written content and make
+            it easier to read.
+          </p>
+          <ul class="detail-list">
+            <li>Heading elements from h1 to h6</li>
+            <li>Paragraphs</li>
+            <li>Strong and emphasized text</li>
+            <li>Line breaks and horizontal rules</li>
+            <li>Blockquotes</li>
+            <li>Code and preformatted text</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+
+        <article class="topic-detail" id="links-navigation">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">🔗</span>
+            <h3>Links and Navigation</h3>
+          </div>
+          <p>
+            Links let visitors move between pages, files, and sections within
+            a page.
+          </p>
+          <ul class="detail-list">
+            <li>Anchor elements</li>
+            <li>Relative file paths</li>
+            <li>Links to other pages</li>
+            <li>Links to page sections using IDs</li>
+            <li>Email and telephone links</li>
+            <li>Clear and descriptive link text</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+
+        <article class="topic-detail" id="images-media">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">🖼️</span>
+            <h3>Images and Media</h3>
+          </div>
+          <p>
+            Add visual and media content, and include descriptions that help
+            explain it.
+          </p>
+          <ul class="detail-list">
+            <li>Image elements and image paths</li>
+            <li>Alternative text</li>
+            <li>Image width and height</li>
+            <li>Figure and caption elements</li>
+            <li>Audio and video elements</li>
+            <li>Embedded media basics</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+
+        <article class="topic-detail" id="lists-tables">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">📋</span>
+            <h3>Lists and Tables</h3>
+          </div>
+          <p>
+            Lists and tables help present related information in a structured
+            format.
+          </p>
+          <ul class="detail-list">
+            <li>Ordered lists</li>
+            <li>Unordered lists</li>
+            <li>Description lists</li>
+            <li>Table rows and cells</li>
+            <li>Table headings and captions</li>
+            <li>Organizing tabular information</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+
+        <article class="topic-detail" id="forms">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">📝</span>
+            <h3>Forms and Input Fields</h3>
+          </div>
+          <p>
+            Forms provide fields where visitors can enter information.
+          </p>
+          <ul class="detail-list">
+            <li>Form and button elements</li>
+            <li>Labels and text inputs</li>
+            <li>Email and password fields</li>
+            <li>Radio buttons and checkboxes</li>
+            <li>Dropdown menus and text areas</li>
+            <li>Required fields and basic validation</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+
+        <article class="topic-detail" id="semantic-html">
+          <div class="detail-heading">
+            <span class="card-icon" aria-hidden="true">🧭</span>
+            <h3>Semantic HTML</h3>
+          </div>
+          <p>
+            Semantic elements describe the role of content and help give a
+            webpage a meaningful structure.
+          </p>
+          <ul class="detail-list">
+            <li>Header and footer elements</li>
+            <li>Navigation element</li>
+            <li>Main content element</li>
+            <li>Section and article elements</li>
+            <li>Aside element</li>
+            <li>Choosing elements by meaning</li>
+          </ul>
+          <a class="back-to-topics" href="#html-topics">↑ Back to topic cards</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Clickable task cards -->
+    <section class="section" id="practice">
+      <div class="section-heading">
+        <p class="section-kicker">Try it yourself</p>
+        <h2>HTML practice tasks</h2>
+        <p>
+          Click a task card to jump to its instructions on this same page.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <a class="task-card" href="#task-profile">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">👤</span>
+            <span class="card-number">TASK 01</span>
+          </div>
+          <h3>Personal Profile Page</h3>
+          <p>Create a page introducing yourself and your interests.</p>
+          <span class="task-level">Beginner</span>
+          <span class="card-action">View instructions <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="task-card" href="#task-timetable">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">🗓️</span>
+            <span class="card-number">TASK 02</span>
+          </div>
+          <h3>Class Timetable</h3>
+          <p>Build a timetable using an HTML table.</p>
+          <span class="task-level">Beginner</span>
+          <span class="card-action">View instructions <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="task-card" href="#task-favorites">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">⭐</span>
+            <span class="card-number">TASK 03</span>
+          </div>
+          <h3>Favorite Websites</h3>
+          <p>Make a page with links to websites you like.</p>
+          <span class="task-level">Beginner</span>
+          <span class="card-action">View instructions <span aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="task-card" href="#task-contact">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">✉️</span>
+            <span class="card-number">TASK 04</span>
+          </div>
+          <h3>Contact Form</h3>
+          <p>Create a form with labeled fields and a submit button.</p>
+          <span class="task-level">Practice</span>
+          <span class="card-action">View instructions <span aria-hidden="true">↓</span></span>
+        </a>
+      </div>
+
+      <div class="details-list" style="margin-top: 20px;">
+        <article class="task-detail" id="task-profile">
+          <h3>Task 1: Personal Profile Page</h3>
+          <p>
+            Create an HTML page about yourself. Include a page title, your
+            name, a short introduction, your interests, and an image with
+            suitable alternative text.
+          </p>
+          <ol>
+            <li>Start with a valid HTML document structure.</li>
+            <li>Add a main heading and a few paragraphs.</li>
+            <li>Use a list to show your interests.</li>
+            <li>Add a link to a website you like.</li>
+          </ol>
+          <a class="back-to-topics" href="#practice">↑ Back to task cards</a>
+        </article>
+
+        <article class="task-detail" id="task-timetable">
+          <h3>Task 2: Class Timetable</h3>
+          <p>
+            Create a timetable with days of the week in the columns and class
+            periods in the rows.
+          </p>
+          <ol>
+            <li>Add a caption describing the timetable.</li>
+            <li>Use table headings for the days and periods.</li>
+            <li>Fill the table cells with subjects or activities.</li>
+            <li>Keep the information clear and easy to follow.</li>
+          </ol>
+          <a class="back-to-topics" href="#practice">↑ Back to task cards</a>
+        </article>
+
+        <article class="task-detail" id="task-favorites">
+          <h3>Task 3: Favorite Websites</h3>
+          <p>
+            Make a page that introduces several websites you enjoy using.
+          </p>
+          <ol>
+            <li>Add a heading and a short introduction.</li>
+            <li>Use a list to organize the website names.</li>
+            <li>Make each name a working link.</li>
+            <li>Write link text that explains where it leads.</li>
+          </ol>
+          <a class="back-to-topics" href="#practice">↑ Back to task cards</a>
+        </article>
+
+        <article class="task-detail" id="task-contact">
+          <h3>Task 4: Contact Form</h3>
+          <p>
+            Build a simple contact form with fields for a visitor’s name,
+            email address, and message.
+          </p>
+          <ol>
+            <li>Add a label for every form field.</li>
+            <li>Use an email input for the email address.</li>
+            <li>Use a text area for the message.</li>
+            <li>Add a submit button and mark essential fields as required.</li>
+          </ol>
+          <a class="back-to-topics" href="#practice">↑ Back to task cards</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Links to the other course folders -->
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-kicker">Continue the course</p>
+        <h2>Other subjects</h2>
+        <p>
+          Continue to CSS for page styling or JavaScript for interactive
+          features.
+        </p>
+      </div>
+
+      <div class="other-subjects">
+        <a class="subject-link" href="../css/index.html">
+          <span>
+            <strong>CSS</strong>
+            <small>Colors, styles, and page layouts</small>
+          </span>
+          <span class="subject-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="subject-link" href="../javascript/index.html">
+          <span>
+            <strong>JavaScript</strong>
+            <small>Programming and page interaction</small>
+          </span>
+          <span class="subject-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content container">
+      <p>HTML · Web Technology class with Laxman Sir</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
