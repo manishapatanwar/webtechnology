@@ -1,79 +1,301 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A simple website hosted with GitHub Pages.">
-	<title>My GitHub Pages Site</title>
-	<style>
-		:root {
-			color-scheme: light;
-			font-family: system-ui, sans-serif;
-			color: #172033;
-			background: #f3f6fb;
-		}
-		* { box-sizing: border-box; }
-		body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; }
-		main { max-width: 650px; padding: 3rem; background: white; border-radius: 1rem; box-shadow: 0 12px 40px #17203318; }
-		h1 { margin-top: 0; font-size: clamp(2rem, 6vw, 3.25rem); }
-		p { line-height: 1.7; color: #4b5568; }
-		a { color: #0969da; }
-		.badge { display: inline-block; padding: .4rem .7rem; border-radius: 999px; background: #e8f2ff; color: #0958b5; font-size: .85rem; }
-		section { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e5eaf2; }
-		h2 { margin-bottom: .5rem; font-size: 1.35rem; }
-		ul, ol { padding-left: 1.4rem; color: #4b5568; line-height: 1.8; }
-		.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1rem; }
-		.feature { padding: 1rem; background: #f7f9fc; border: 1px solid #e5eaf2; border-radius: .75rem; }
-		.feature h3 { margin: 0 0 .4rem; font-size: 1rem; }
-		.feature p { margin: 0; font-size: .95rem; }
-		footer { margin-top: 2rem; color: #687386; font-size: .9rem; }
-		@media (max-width: 520px) { body { padding: 1rem; } main { padding: 1.5rem; } }
-	</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Web Technology | Laxman Sir's Class</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #eff6ff;
+      --text: #172554;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #dbeafe;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.6;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 7%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 70px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+    }
+
+    .hero-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      color: #1d4ed8;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      line-height: 1.15;
+    }
+
+    .teacher-name {
+      margin: 12px 0 0;
+      color: #4338ca;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    main {
+      width: min(1000px, 88%);
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .section-heading {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .section-intro {
+      margin: 0 0 26px;
+      color: var(--muted);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .topic-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 255px;
+      padding: 24px;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+      transition: transform 0.2s ease, background 0.2s ease,
+                  border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-5px);
+      background: var(--surface-hover);
+      border-color: #93c5fd;
+      box-shadow: 0 12px 24px rgb(37 99 235 / 10%);
+    }
+
+    .topic-icon {
+      font-size: 2.2rem;
+    }
+
+    .topic-card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .topic-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .open-link {
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .about {
+      margin-top: 42px;
+      padding: 24px;
+      background: #eff6ff;
+      border-left: 4px solid #6366f1;
+      border-radius: 10px;
+    }
+
+    .about h2 {
+      margin: 0 0 8px;
+    }
+
+    .about p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 22px 16px;
+      color: #64748b;
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 54px 20px;
+      }
+
+      main {
+        width: 90%;
+        padding: 38px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-	<main>
-		<span class="badge">Hosted with GitHub Pages</span>
-		<h1>Hello, world!</h1>
-		<p>This is a sample static website. Edit <code>index.html</code>, push it to a GitHub repository, then enable GitHub Pages in the repository’s <strong>Settings → Pages</strong>.</p>
-		<p>Once published, your site will be available at a URL like <code>https://username.github.io/repository/</code>.</p>
-		<a href="https://docs.github.com/pages">Learn about GitHub Pages</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="index.html">Web Technology</a>
 
-		<section aria-labelledby="about-title">
-			<h2 id="about-title">About this sample website</h2>
-			<p>GitHub Pages lets you publish a website directly from a repository. This example is intentionally built from standard HTML and CSS, making it a useful starting point for a personal page, project introduction, or small portfolio.</p>
-			<div class="features">
-				<article class="feature"><h3>Easy to customize</h3><p>Change the text, colors, and spacing right here in <code>index.html</code>.</p></article>
-				<article class="feature"><h3>Responsive design</h3><p>The content adapts to narrow screens and remains comfortable to read.</p></article>
-				<article class="feature"><h3>No build step</h3><p>There are no dependencies to install for this simple static page.</p></article>
-			</div>
-		</section>
+    <div class="nav-links">
+      <a href="#topics">Topics</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
 
-		<section aria-labelledby="publish-title">
-			<h2 id="publish-title">How to publish</h2>
-			<p>Follow these general steps to make your own copy available online:</p>
-			<ol>
-				<li>Create a repository on GitHub, or choose an existing repository.</li>
-				<li>Save this page as <code>index.html</code> in the source folder you want to publish.</li>
-				<li>Commit your changes and push them to GitHub.</li>
-				<li>Open the repository’s <strong>Settings → Pages</strong> and select the publishing branch and folder.</li>
-				<li>Wait for the deployment to finish, then visit the URL shown in the Pages settings.</li>
-			</ol>
-			<p>When you make future changes, commit and push them to the selected source. Deployment can take a short time, so refresh the published page after the update completes.</p>
-		</section>
+  <header class="hero">
+    <span class="hero-label">Class notes and practice</span>
 
-		<section aria-labelledby="ideas-title">
-			<h2 id="ideas-title">Make it your own</h2>
-			<p>A good website starts with clear, useful information. You can gradually add content that helps visitors understand what your site is about:</p>
-			<ul>
-				<li>Introduce yourself, your team, or the purpose of your project.</li>
-				<li>Showcase a few projects and briefly explain what you contributed.</li>
-				<li>Add contact details or links to relevant resources.</li>
-				<li>Choose readable colors and descriptive link text.</li>
-				<li>Preview the layout on both a phone and a desktop screen.</li>
-			</ul>
-			<p>Keep the page focused: organize related information under headings, use short paragraphs, and make important links easy to find. You can add images or more pages later as your site grows.</p>
-		</section>
-		<footer>Built with plain HTML and CSS. Replace this sample content with your own.</footer>
-	</main>
+    <h1>Web Technology</h1>
+    <p class="teacher-name">Laxman Sir</p>
+
+    <p class="hero-description">
+      Welcome to our class learning page. Choose a topic below to explore
+      HTML, CSS, and JavaScript notes, examples, and exercises.
+    </p>
+  </header>
+
+  <main>
+    <section id="topics">
+      <h2 class="section-heading">Explore the topics</h2>
+      <p class="section-intro">
+        Select a card to open that topic’s folder.
+      </p>
+
+      <div class="topic-grid">
+        <a class="topic-card" href="html/index.html">
+          <span class="topic-icon" aria-hidden="true">📄</span>
+          <h3>HTML</h3>
+          <p>
+            Learn to structure web pages with headings, paragraphs, images,
+            links, lists, and forms.
+          </p>
+          <span class="open-link">Open HTML folder →</span>
+        </a>
+
+        <a class="topic-card" href="css/index.html">
+          <span class="topic-icon" aria-hidden="true">🎨</span>
+          <h3>CSS</h3>
+          <p>
+            Learn to style pages with colors, fonts, spacing, layouts,
+            and responsive design.
+          </p>
+          <span class="open-link">Open CSS folder →</span>
+        </a>
+
+        <a class="topic-card" href="js/index.html">
+          <span class="topic-icon" aria-hidden="true">⚡</span>
+          <h3>JavaScript</h3>
+          <p>
+            Learn to make pages interactive with variables, functions,
+            events, and more.
+          </p>
+          <span class="open-link">Open JavaScript folder →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About this page</h2>
+      <p>
+        This page organizes our Web Technology class materials into three
+        sections: HTML, CSS, and JavaScript. The class is taught by
+        <strong>Laxman Sir</strong>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Web Technology class</p>
+    <p>Learning with Laxman Sir</p>
+  </footer>
 </body>
 </html>
