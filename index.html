@@ -4,298 +4,1047 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta
+    name="description"
+    content="Web Technology course notes, topics, and practice materials for Laxman Sir's class."
+  >
+
   <title>Web Technology | Laxman Sir's Class</title>
 
   <style>
-    * {
+    /* ---------- Base styles ---------- */
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
     :root {
-      --background: #f8fafc;
+      --page-bg: #f7f9fc;
       --surface: #ffffff;
-      --surface-hover: #eff6ff;
+      --surface-soft: #eff6ff;
       --text: #172554;
-      --muted: #475569;
+      --muted: #526079;
       --accent: #2563eb;
-      --border: #dbeafe;
+      --accent-dark: #1d4ed8;
+      --border: #dce5f2;
+      --shadow: 0 12px 30px rgb(23 37 84 / 7%);
+      --radius: 18px;
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
+      min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
       color: var(--text);
-      background: var(--background);
-      line-height: 1.6;
+      background: var(--page-bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      color: #ffffff;
+      background: var(--accent-dark);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* ---------- Navigation ---------- */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgb(255 255 255 / 95%);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
     }
 
     .navbar {
       display: flex;
+      min-height: 72px;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      padding: 16px 7%;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      gap: 24px;
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
       color: var(--text);
-      font-size: 1.1rem;
-      font-weight: bold;
+      font-size: 1.05rem;
+      font-weight: 800;
       text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #6d5ce8);
+      border-radius: 12px;
+      font-size: 1rem;
     }
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
+      align-items: center;
+      gap: 25px;
     }
 
     .nav-links a {
       color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
       color: var(--accent);
     }
 
-    .hero {
-      padding: 70px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+    .menu-button {
+      display: none;
+      padding: 9px 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
     }
 
-    .hero-label {
-      display: inline-block;
-      margin-bottom: 14px;
-      padding: 6px 14px;
+    /* ---------- Hero section ---------- */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 76px;
+      background:
+        radial-gradient(circle at 15% 20%, rgb(255 255 255 / 80%), transparent 28%),
+        linear-gradient(125deg, #e7f0ff 0%, #f1edff 55%, #fff7ed 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 790px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 7px 13px;
       color: #1d4ed8;
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid #cfe0ff;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: bold;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
-      line-height: 1.15;
+      font-size: clamp(2.5rem, 7vw, 4.6rem);
+      letter-spacing: -0.055em;
+      line-height: 1.08;
+    }
+
+    .teacher-label {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 600;
     }
 
     .teacher-name {
-      margin: 12px 0 0;
+      display: block;
+      margin-top: 2px;
       color: #4338ca;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 800;
-      line-height: 1.2;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.15;
     }
 
     .hero-description {
-      max-width: 620px;
-      margin: 18px auto 0;
+      max-width: 680px;
+      margin: 20px auto 0;
       color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow: 0 8px 18px rgb(37 99 235 / 20%);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: #ffffff;
+      border-color: var(--border);
+    }
+
+    /* ---------- Quick facts ---------- */
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: -28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fact {
+      padding: 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--accent-dark);
       font-size: 1.1rem;
     }
 
-    main {
-      width: min(1000px, 88%);
-      margin: 0 auto;
-      padding: 48px 0;
+    .fact span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Shared section styles ---------- */
+
+    .section {
+      padding: 74px 0 0;
     }
 
     .section-heading {
-      margin: 0 0 8px;
-      font-size: 1.8rem;
+      max-width: 720px;
+      margin-bottom: 28px;
     }
 
-    .section-intro {
-      margin: 0 0 26px;
+    .section-kicker {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .section-heading > p:last-child {
+      margin: 10px 0 0;
       color: var(--muted);
     }
 
-    .topic-grid {
+    /* ---------- Main topic cards ---------- */
+
+    .course-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
-    .topic-card {
+    .course-card {
       display: flex;
       flex-direction: column;
-      min-height: 255px;
-      padding: 24px;
-      color: var(--text);
-      text-decoration: none;
+      min-height: 285px;
+      padding: 25px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
-      transition: transform 0.2s ease, background 0.2s ease,
-                  border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgb(23 37 84 / 4%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+                  border-color 0.2s ease;
     }
 
-    .topic-card:hover {
+    .course-card:hover {
       transform: translateY(-5px);
-      background: var(--surface-hover);
-      border-color: #93c5fd;
-      box-shadow: 0 12px 24px rgb(37 99 235 / 10%);
+      border-color: #a8c7ff;
+      box-shadow: var(--shadow);
     }
 
-    .topic-icon {
-      font-size: 2.2rem;
+    .course-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    .topic-card h3 {
-      margin: 14px 0 8px;
+    .course-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      background: var(--surface-soft);
+      border-radius: 15px;
+      font-size: 1.6rem;
+    }
+
+    .course-number {
+      color: #7c8ba5;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .course-card h3 {
+      margin: 18px 0 8px;
       font-size: 1.35rem;
     }
 
-    .topic-card p {
+    .course-card p {
       margin: 0;
       color: var(--muted);
     }
 
-    .open-link {
+    .course-card ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 17px 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .course-card li {
+      padding: 4px 9px;
+      color: #334155;
+      background: #f1f5f9;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       margin-top: auto;
-      padding-top: 20px;
+      color: var(--accent-dark);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Detailed syllabus ---------- */
+
+    .syllabus-section {
+      padding-bottom: 10px;
+    }
+
+    .syllabus-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .syllabus-item {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgb(23 37 84 / 3%);
+    }
+
+    .syllabus-item summary {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      gap: 14px;
+      padding: 17px 20px;
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    .syllabus-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .syllabus-item summary::after {
+      content: "+";
+      margin-left: auto;
       color: var(--accent);
-      font-weight: bold;
+      font-size: 1.5rem;
+      line-height: 1;
     }
 
-    .about {
-      margin-top: 42px;
-      padding: 24px;
-      background: #eff6ff;
-      border-left: 4px solid #6366f1;
-      border-radius: 10px;
+    .syllabus-item[open] summary::after {
+      content: "−";
     }
 
-    .about h2 {
-      margin: 0 0 8px;
+    .syllabus-item summary:hover {
+      background: #f8fbff;
     }
 
-    .about p {
+    .syllabus-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      place-items: center;
+      background: var(--surface-soft);
+      border-radius: 11px;
+    }
+
+    .syllabus-content {
+      padding: 0 22px 20px 72px;
+      color: var(--muted);
+    }
+
+    .syllabus-content p {
+      margin: 0 0 10px;
+    }
+
+    .syllabus-content ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    /* ---------- Learning path ---------- */
+
+    .learning-path {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .path-step {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .step-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .path-step h3 {
+      margin: 14px 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .path-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ---------- About panel ---------- */
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 74px;
+      padding: 32px;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1px solid #dce5ff;
+      border-radius: var(--radius);
+    }
+
+    .about-panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+    }
+
+    .about-panel p {
       margin: 0;
       color: var(--muted);
     }
 
-    footer {
-      padding: 22px 16px;
-      color: #64748b;
-      text-align: center;
-      background: var(--surface);
+    .about-note {
+      padding: 20px;
+      background: rgb(255 255 255 / 80%);
+      border: 1px solid #dce5ff;
+      border-radius: 14px;
+    }
+
+    .about-note strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #4338ca;
+      font-size: 1.15rem;
+    }
+
+    .about-note span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .site-footer {
+      margin-top: 74px;
+      padding: 28px 0;
+      background: #ffffff;
       border-top: 1px solid var(--border);
     }
 
-    footer p {
-      margin: 4px 0;
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 700px) {
-      .navbar {
-        align-items: flex-start;
-        flex-direction: column;
+    .footer-content p {
+      margin: 0;
+    }
+
+    .back-to-top {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-to-top:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Responsive layout ---------- */
+
+    @media (max-width: 850px) {
+      .course-grid {
+        grid-template-columns: 1fr 1fr;
       }
 
-      .topic-grid {
+      .learning-path {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-panel {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .navbar {
+        min-height: 66px;
+      }
+
+      .menu-button {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0 14px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 2px;
+      }
+
+      .navbar {
+        flex-wrap: wrap;
       }
 
       .hero {
-        padding: 54px 20px;
+        padding: 58px 0 60px;
       }
 
-      main {
-        width: 90%;
-        padding: 38px 0;
+      .facts {
+        grid-template-columns: 1fr;
+        margin-top: 18px;
+      }
+
+      .course-grid,
+      .learning-path {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding-top: 56px;
+      }
+
+      .syllabus-content {
+        padding-left: 22px;
+      }
+
+      .syllabus-content ul {
+        grid-template-columns: 1fr;
+      }
+
+      .about-panel {
+        margin-top: 56px;
+        padding: 23px;
+      }
+
+      .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    /* Respect users who prefer less animation */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <nav class="navbar" aria-label="Main navigation">
-    <a class="brand" href="index.html">Web Technology</a>
+  <a class="skip-link" href="#main-content">Skip to course content</a>
 
-    <div class="nav-links">
-      <a href="#topics">Topics</a>
-      <a href="#about">About</a>
-    </div>
-  </nav>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Web Technology</span>
+      </a>
 
-  <header class="hero">
-    <span class="hero-label">Class notes and practice</span>
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navigation-links"
+      >
+        Menu
+      </button>
 
-    <h1>Web Technology</h1>
-    <p class="teacher-name">Laxman Sir</p>
-
-    <p class="hero-description">
-      Welcome to our class learning page. Choose a topic below to explore
-      HTML, CSS, and JavaScript notes, examples, and exercises.
-    </p>
+      <div class="nav-links" id="navigation-links">
+        <a href="#course-folders">Course folders</a>
+        <a href="#topics">Topics</a>
+        <a href="#learning-path">Learning path</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
   </header>
 
-  <main>
-    <section id="topics">
-      <h2 class="section-heading">Explore the topics</h2>
-      <p class="section-intro">
-        Select a card to open that topic’s folder.
+  <section class="hero">
+    <div class="hero-content container">
+      <p class="eyebrow">📘 Class notes, lessons, and practice</p>
+
+      <h1>Web Technology</h1>
+
+      <p class="teacher-label">Learn with</p>
+      <p class="teacher-name">Laxman Sir</p>
+
+      <p class="hero-description">
+        A learning hub for our Web Technology class. Explore the foundations
+        of HTML, style pages with CSS, and add interactive features with
+        JavaScript.
       </p>
 
-      <div class="topic-grid">
-        <a class="topic-card" href="html/index.html">
-          <span class="topic-icon" aria-hidden="true">📄</span>
-          <h3>HTML</h3>
-          <p>
-            Learn to structure web pages with headings, paragraphs, images,
-            links, lists, and forms.
-          </p>
-          <span class="open-link">Open HTML folder →</span>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#course-folders">
+          Explore course folders <span aria-hidden="true">→</span>
         </a>
+        <a class="button button-secondary" href="#topics">
+          View course topics
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <a class="topic-card" href="css/index.html">
-          <span class="topic-icon" aria-hidden="true">🎨</span>
-          <h3>CSS</h3>
-          <p>
-            Learn to style pages with colors, fonts, spacing, layouts,
-            and responsive design.
-          </p>
-          <span class="open-link">Open CSS folder →</span>
-        </a>
+  <main id="main-content" class="container">
+    <section class="facts" aria-label="Course overview">
+      <div class="fact">
+        <strong>3 Core Subjects</strong>
+        <span>HTML, CSS, and JavaScript</span>
+      </div>
 
-        <a class="topic-card" href="js/index.html">
-          <span class="topic-icon" aria-hidden="true">⚡</span>
-          <h3>JavaScript</h3>
-          <p>
-            Learn to make pages interactive with variables, functions,
-            events, and more.
-          </p>
-          <span class="open-link">Open JavaScript folder →</span>
-        </a>
+      <div class="fact">
+        <strong>Learn by Doing</strong>
+        <span>Examples, exercises, and projects</span>
+      </div>
+
+      <div class="fact">
+        <strong>Class Instructor</strong>
+        <span>Laxman Sir</span>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2>About this page</h2>
-      <p>
-        This page organizes our Web Technology class materials into three
-        sections: HTML, CSS, and JavaScript. The class is taught by
-        <strong>Laxman Sir</strong>.
-      </p>
+    <section class="section" id="course-folders">
+      <div class="section-heading">
+        <p class="section-kicker">Start learning</p>
+        <h2>Course folders</h2>
+        <p>
+          Open a subject folder to find its class materials, examples, and
+          practice work.
+        </p>
+      </div>
+
+      <div class="course-grid">
+        <article class="course-card">
+          <div class="course-card-top">
+            <span class="course-icon" aria-hidden="true">📄</span>
+            <span class="course-number">01</span>
+          </div>
+
+          <h3>HTML</h3>
+          <p>
+            Build the structure of web pages using elements for text,
+            links, images, tables, and forms.
+          </p>
+
+          <ul aria-label="HTML topics">
+            <li>Page structure</li>
+            <li>Links and images</li>
+            <li>Forms</li>
+          </ul>
+
+          <a class="card-link" href="html/index.html">
+            Open HTML folder <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="course-card">
+          <div class="course-card-top">
+            <span class="course-icon" aria-hidden="true">🎨</span>
+            <span class="course-number">02</span>
+          </div>
+
+          <h3>CSS</h3>
+          <p>
+            Design attractive pages with colors, typography, spacing,
+            layouts, and responsive styles.
+          </p>
+
+          <ul aria-label="CSS topics">
+            <li>Selectors</li>
+            <li>Box model</li>
+            <li>Flexbox and Grid</li>
+          </ul>
+
+          <a class="card-link" href="css/index.html">
+            Open CSS folder <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="course-card">
+          <div class="course-card-top">
+            <span class="course-icon" aria-hidden="true">⚡</span>
+            <span class="course-number">03</span>
+          </div>
+
+          <h3>JavaScript</h3>
+          <p>
+            Make web pages respond to users with JavaScript logic,
+            events, and interactive features.
+          </p>
+
+          <ul aria-label="JavaScript topics">
+            <li>Variables</li>
+            <li>Functions</li>
+            <li>Events</li>
+          </ul>
+
+          <a class="card-link" href="javascript/index.html">
+            Open JavaScript folder <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section syllabus-section" id="topics">
+      <div class="section-heading">
+        <p class="section-kicker">Course outline</p>
+        <h2>Course topics</h2>
+        <p>
+          Expand a subject to see some of the concepts covered in the course.
+          Your teacher’s syllabus and class notes should guide the final order.
+        </p>
+      </div>
+
+      <div class="syllabus-list">
+        <details class="syllabus-item">
+          <summary>
+            <span class="syllabus-icon" aria-hidden="true">📄</span>
+            HTML: structure and content
+          </summary>
+          <div class="syllabus-content">
+            <p>
+              HTML provides the structure and meaning of content on a web page.
+            </p>
+            <ul>
+              <li>Basic HTML document structure</li>
+              <li>Headings, paragraphs, and text formatting</li>
+              <li>Links, images, and file paths</li>
+              <li>Ordered lists and unordered lists</li>
+              <li>Tables and table elements</li>
+              <li>Forms, labels, and input types</li>
+              <li>Semantic elements such as header, main, and footer</li>
+              <li>Audio, video, and embedded content</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="syllabus-item">
+          <summary>
+            <span class="syllabus-icon" aria-hidden="true">🎨</span>
+            CSS: style and layout
+          </summary>
+          <div class="syllabus-content">
+            <p>
+              CSS controls how HTML content looks and how it is arranged.
+            </p>
+            <ul>
+              <li>Ways to add CSS to a page</li>
+              <li>Selectors, properties, and values</li>
+              <li>Colors, backgrounds, and borders</li>
+              <li>Fonts, text, and web-safe typography</li>
+              <li>Margins, padding, and the box model</li>
+              <li>Display, positioning, and overflow</li>
+              <li>Flexbox and CSS Grid layouts</li>
+              <li>Media queries and responsive design</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="syllabus-item">
+          <summary>
+            <span class="syllabus-icon" aria-hidden="true">⚡</span>
+            JavaScript: logic and interaction
+          </summary>
+          <div class="syllabus-content">
+            <p>
+              JavaScript adds logic and interactive behavior to web pages.
+            </p>
+            <ul>
+              <li>Adding JavaScript to a web page</li>
+              <li>Variables, values, and data types</li>
+              <li>Operators and expressions</li>
+              <li>Conditions and decision making</li>
+              <li>Loops and repeated instructions</li>
+              <li>Functions and parameters</li>
+              <li>Arrays and objects</li>
+              <li>DOM selection and content updates</li>
+              <li>Events such as clicks and form submissions</li>
+              <li>Basic input validation and debugging</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="syllabus-item">
+          <summary>
+            <span class="syllabus-icon" aria-hidden="true">🌐</span>
+            Web foundations and good practice
+          </summary>
+          <div class="syllabus-content">
+            <p>
+              These concepts help connect the three subjects and make pages
+              easier to use and maintain.
+            </p>
+            <ul>
+              <li>How browsers display web pages</li>
+              <li>How HTML, CSS, and JavaScript work together</li>
+              <li>File and folder organization</li>
+              <li>Relative links between project files</li>
+              <li>Accessible text, labels, and navigation</li>
+              <li>Responsive layouts for different screen sizes</li>
+              <li>Browser developer tools and error messages</li>
+              <li>Planning and building a small website</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="learning-path">
+      <div class="section-heading">
+        <p class="section-kicker">A simple study plan</p>
+        <h2>How to learn the subjects</h2>
+        <p>
+          Work through these steps as you follow your class lessons and
+          complete the exercises.
+        </p>
+      </div>
+
+      <div class="learning-path">
+        <article class="path-step">
+          <span class="step-number">1</span>
+          <h3>Structure with HTML</h3>
+          <p>Create a clear page using headings, paragraphs, links, and images.</p>
+        </article>
+
+        <article class="path-step">
+          <span class="step-number">2</span>
+          <h3>Style with CSS</h3>
+          <p>Choose colors and fonts, then arrange content into a page layout.</p>
+        </article>
+
+        <article class="path-step">
+          <span class="step-number">3</span>
+          <h3>Add JavaScript</h3>
+          <p>Use events and functions to make a page respond to user actions.</p>
+        </article>
+
+        <article class="path-step">
+          <span class="step-number">4</span>
+          <h3>Build a project</h3>
+          <p>Bring the subjects together in a small, complete website.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-panel" id="about">
+      <div>
+        <p class="section-kicker">About this learning page</p>
+        <h2>Web Technology with Laxman Sir</h2>
+        <p>
+          This homepage brings the class subject folders and course outline
+          together in one place. Use it to navigate your HTML, CSS, and
+          JavaScript materials and keep track of the concepts you are learning.
+        </p>
+      </div>
+
+      <div class="about-note">
+        <strong>Keep practicing</strong>
+        <span>
+          Try each example yourself, make small changes, and compare the result
+          in your browser.
+        </span>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Web Technology class</p>
-    <p>Learning with Laxman Sir</p>
+  <footer class="site-footer">
+    <div class="footer-content container">
+      <p>
+        Web Technology class · Learning with Laxman Sir ·
+        <span id="current-year"></span>
+      </p>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </div>
   </footer>
+
+  <script>
+    // Set the current year in the footer automatically.
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    // Open and close the navigation menu on small screens.
+    const menuButton = document.querySelector(".menu-button");
+    const navigationLinks = document.querySelector("#navigation-links");
+
+    menuButton.addEventListener("click", function () {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigationLinks.classList.toggle("is-open");
+    });
+
+    // Close the mobile menu after choosing one of its links.
+    navigationLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navigationLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
 </body>
 </html>
