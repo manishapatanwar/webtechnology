@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML Elements by Display Type</title>
+	<style>
+		body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif; color: #172033; }
+		h1, h2 { color: #164477; }
+		h2 { margin-top: 2rem; border-bottom: 2px solid #d5deeb; padding-bottom: .35rem; }
+		table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+		th, td { padding: .65rem; border: 1px solid #ccd7e5; text-align: left; vertical-align: top; }
+		th { background: #eaf1f8; }
+		code { color: #8a2456; white-space: nowrap; }
+		.note { padding: 1rem; background: #f1f6fc; border-left: 4px solid #3976ad; }
+	</style>
+</head>
+<body>
+	<h1>HTML Elements: Block and Inline</h1>
+	<p>This reference groups HTML elements by their usual browser display behavior and explains their purpose. Block and inline describe layout defaults—not meaning. CSS can change display, and some elements have specialized behavior such as table cells, list items, or form controls.</p>
+	<p class="note"><strong>Block-level</strong> elements normally start on a new line and occupy the available width. <strong>Inline-level</strong> elements normally flow within a line of text. Use semantic elements for meaning and CSS for presentation. The display listed here is typical and can vary by browser or context.</p>
+
+	<h2>Block-level elements</h2>
+	<table><thead><tr><th>Element</th><th>Usual display</th><th>Purpose</th></tr></thead><tbody>
+		<tr><td><code>&lt;address&gt;</code></td><td>Block</td><td>Contact information for the nearest article or the whole page; not a generic styling wrapper.</td></tr>
+		<tr><td><code>&lt;article&gt;</code></td><td>Block</td><td>Self-contained composition that could be reused or distributed independently, such as a post or news story.</td></tr>
+		<tr><td><code>&lt;aside&gt;</code></td><td>Block</td><td>Complementary content related to surrounding content, such as a sidebar, note, or callout.</td></tr>
+		<tr><td><code>&lt;blockquote&gt;</code></td><td>Block</td><td>Extended quotation from another source; the optional <code>cite</code> attribute can identify its source URL.</td></tr>
+		<tr><td><code>&lt;body&gt;</code></td><td>Block</td><td>Contains the document content presented to users.</td></tr>
+		<tr><td><code>&lt;dd&gt;</code>, <code>&lt;dt&gt;</code></td><td>Block</td><td><code>dt</code> names a term or item in a description list; <code>dd</code> supplies its description or value.</td></tr>
+		<tr><td><code>&lt;details&gt;</code></td><td>Block</td><td>Disclosure widget that users can open or close, usually with a <code>summary</code> label.</td></tr>
+		<tr><td><code>&lt;dialog&gt;</code></td><td>Block</td><td>Dialog box or other subwindow; its open state and behavior can be controlled through HTML and JavaScript.</td></tr>
+		<tr><td><code>&lt;div&gt;</code></td><td>Block</td><td>Generic block container without inherent meaning; choose a more descriptive element when one fits.</td></tr>
+		<tr><td><code>&lt;dl&gt;</code></td><td>Block</td><td>Description list containing groups of terms or names and associated descriptions or values.</td></tr>
+		<tr><td><code>&lt;fieldset&gt;</code></td><td>Block</td><td>Groups related form controls; a <code>legend</code> can caption the group.</td></tr>
+		<tr><td><code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code></td><td>Block</td><td><code>figure</code> holds self-contained content such as an illustration or code example; <code>figcaption</code> captions it.</td></tr>
+		<tr><td><code>&lt;footer&gt;</code></td><td>Block</td><td>Footer for its nearest section or the page, often containing authorship, related links, or notes.</td></tr>
+		<tr><td><code>&lt;form&gt;</code></td><td>Block</td><td>Groups interactive controls for submitting or processing user-provided information.</td></tr>
+		<tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Block</td><td>Six heading ranks, from highest to lowest. Choose levels to express document structure, not merely text size.</td></tr>
+		<tr><td><code>&lt;header&gt;</code></td><td>Block</td><td>Introductory content or navigation for a page or section.</td></tr>
+		<tr><td><code>&lt;hgroup&gt;</code></td><td>Block</td><td>Groups a heading with related subtitle or tagline content.</td></tr>
+		<tr><td><code>&lt;hr&gt;</code></td><td>Block</td><td>Thematic break between paragraphs or topics, generally rendered as a horizontal rule.</td></tr>
+		<tr><td><code>&lt;li&gt;</code></td><td>List item</td><td>One item in an ordered list, unordered list, or menu.</td></tr>
+		<tr><td><code>&lt;main&gt;</code></td><td>Block</td><td>Dominant content of the document; normally only one visible main landmark should be present.</td></tr>
+		<tr><td><code>&lt;menu&gt;</code></td><td>List-like block</td><td>Unordered list of commands or items, generally displayed similarly to a list.</td></tr>
+		<tr><td><code>&lt;nav&gt;</code></td><td>Block</td><td>Section whose primary purpose is providing navigation links.</td></tr>
+		<tr><td><code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code></td><td>List block</td><td><code>ol</code> is an ordered list where sequence matters; <code>ul</code> is unordered where it does not.</td></tr>
+		<tr><td><code>&lt;p&gt;</code></td><td>Block</td><td>Paragraph of text; browsers normally add vertical margins around it.</td></tr>
+		<tr><td><code>&lt;pre&gt;</code></td><td>Block</td><td>Preformatted text that preserves whitespace, commonly used with <code>code</code> for code samples.</td></tr>
+		<tr><td><code>&lt;search&gt;</code></td><td>Block</td><td>Container for search or filtering controls and related content.</td></tr>
+		<tr><td><code>&lt;section&gt;</code></td><td>Block</td><td>Thematic grouping of content, usually with a heading; do not use solely as a styling wrapper.</td></tr>
+	</tbody></table>
+
+	<h2>Inline-level text and phrasing elements</h2>
+	<table><thead><tr><th>Element</th><th>Usual display</th><th>Purpose</th></tr></thead><tbody>
+		<tr><td><code>&lt;a&gt;</code></td><td>Inline</td><td>Creates a hyperlink when given <code>href</code>; links to pages, locations, email addresses, or other resources.</td></tr>
+		<tr><td><code>&lt;abbr&gt;</code></td><td>Inline</td><td>Marks an abbreviation or acronym; a <code>title</code> may give its expansion.</td></tr>
+		<tr><td><code>&lt;b&gt;</code></td><td>Inline</td><td>Draws attention to text without implying added importance or emphasis.</td></tr>
+		<tr><td><code>&lt;bdi&gt;</code>, <code>&lt;bdo&gt;</code></td><td>Inline</td><td><code>bdi</code> isolates text with an unknown direction; <code>bdo</code> explicitly overrides direction using <code>dir</code>.</td></tr>
+		<tr><td><code>&lt;br&gt;</code>, <code>&lt;wbr&gt;</code></td><td>Inline break</td><td><code>br</code> forces a content-relevant line break; <code>wbr</code> marks an optional break point. Neither is for spacing.</td></tr>
+		<tr><td><code>&lt;cite&gt;</code></td><td>Inline</td><td>Names the title of a creative work, such as a book, film, song, or research paper.</td></tr>
+		<tr><td><code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;var&gt;</code></td><td>Inline</td><td>Identify code, user input, program output, and a variable respectively; browsers commonly use monospace styling.</td></tr>
+		<tr><td><code>&lt;data&gt;</code>, <code>&lt;time&gt;</code></td><td>Inline</td><td><code>data</code> pairs text with a machine-readable value; <code>time</code> represents a date or time, optionally in <code>datetime</code>.</td></tr>
+		<tr><td><code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code></td><td>Inline by default</td><td>Mark deleted and inserted document content. They may also wrap block content; use them to describe edits, not just styling.</td></tr>
+		<tr><td><code>&lt;dfn&gt;</code></td><td>Inline</td><td>Marks the defining instance of a term.</td></tr>
+		<tr><td><code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code></td><td>Inline</td><td><code>em</code> marks stress emphasis; <code>strong</code> indicates importance, seriousness, or urgency.</td></tr>
+		<tr><td><code>&lt;i&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;small&gt;</code></td><td>Inline</td><td><code>i</code> marks alternate voice or terms; <code>u</code> a non-text annotation; <code>s</code> outdated information; <code>small</code> fine print.</td></tr>
+		<tr><td><code>&lt;mark&gt;</code></td><td>Inline</td><td>Highlights text relevant to the current context, such as a search match.</td></tr>
+		<tr><td><code>&lt;q&gt;</code></td><td>Inline</td><td>Marks a short inline quotation; browsers commonly add quotation marks.</td></tr>
+		<tr><td><code>&lt;ruby&gt;</code>, <code>&lt;rt&gt;</code>, <code>&lt;rp&gt;</code></td><td>Inline / ruby</td><td>Provide ruby annotations, often pronunciation guidance; <code>rp</code> supplies fallback punctuation when ruby is unsupported.</td></tr>
+		<tr><td><code>&lt;span&gt;</code></td><td>Inline</td><td>Generic inline container without inherent meaning, useful as a styling or scripting hook.</td></tr>
+		<tr><td><code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td><td>Inline</td><td>Subscript and superscript text, used for typographic conventions such as formulas or exponents.</td></tr>
+	</tbody></table>
+
+	<h2>Inline, replaced, and form-control elements</h2>
+	<p>These elements often flow inline but have intrinsic dimensions, controls, or specialized behavior.</p>
+	<table><thead><tr><th>Element</th><th>Usual display</th><th>Purpose</th></tr></thead><tbody>
+		<tr><td><code>&lt;area&gt;</code></td><td>Not rendered</td><td>Defines a clickable hotspot in an image map; used inside <code>map</code>.</td></tr>
+		<tr><td><code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code></td><td>Inline replaced</td><td>Embed sound or video; provide controls and captions or alternatives as appropriate.</td></tr>
+		<tr><td><code>&lt;img&gt;</code></td><td>Inline replaced</td><td>Embeds an image; use meaningful <code>alt</code> text, or empty alt text for decorative images.</td></tr>
+		<tr><td><code>&lt;canvas&gt;</code></td><td>Inline replaced</td><td>Scriptable drawing surface; include fallback content for users who cannot use canvas.</td></tr>
+		<tr><td><code>&lt;embed&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code></td><td>Inline replaced</td><td>Embed external resources or documents. Consider accessibility, permissions, and security.</td></tr>
+		<tr><td><code>&lt;picture&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;track&gt;</code></td><td>Container / not rendered</td><td><code>picture</code> selects responsive image sources; <code>source</code> offers media alternatives; <code>track</code> provides captions or timed text.</td></tr>
+		<tr><td><code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code></td><td>Inline-block controls</td><td>Interactive controls: action button, typed input, option selector, and multiline text field. Give controls accessible labels.</td></tr>
+		<tr><td><code>&lt;label&gt;</code></td><td>Inline</td><td>Accessible caption for a form control; associate via matching <code>for</code>/<code>id</code> or by nesting the control.</td></tr>
+		<tr><td><code>&lt;meter&gt;</code>, <code>&lt;progress&gt;</code></td><td>Inline-block</td><td><code>meter</code> shows a scalar value in a known range; <code>progress</code> shows task completion.</td></tr>
+		<tr><td><code>&lt;map&gt;</code></td><td>Inline container</td><td>Defines a client-side image map with named <code>area</code> hotspots.</td></tr>
+		<tr><td><code>&lt;output&gt;</code></td><td>Inline</td><td>Represents the result of a calculation or user action, often related to form controls.</td></tr>
+	</tbody></table>
+
+	<h2>Specialized table, list, and form elements</h2>
+	<table><thead><tr><th>Element</th><th>Usual display</th><th>Purpose</th></tr></thead><tbody>
+		<tr><td><code>&lt;table&gt;</code></td><td>Table</td><td>Represents tabular data, not page layout. Structure it with rows, header cells, and data cells.</td></tr>
+		<tr><td><code>&lt;caption&gt;</code></td><td>Table caption</td><td>Title or explanation for a table.</td></tr>
+		<tr><td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td><td>Table row groups</td><td>Group table heading, body, and summary/footer rows.</td></tr>
+		<tr><td><code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>Table row/cells</td><td>Represent a table row, header cell, and data cell; use header scope where it clarifies relationships.</td></tr>
+		<tr><td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td><td>Table column groups</td><td>Group columns and apply shared column properties in a table.</td></tr>
+		<tr><td><code>&lt;summary&gt;</code></td><td>List item</td><td>Visible label for a <code>details</code> disclosure; should be its first child.</td></tr>
+		<tr><td><code>&lt;option&gt;</code>, <code>&lt;optgroup&gt;</code></td><td>Form-specific</td><td>Define a selectable choice and a labeled group of choices in a select control.</td></tr>
+		<tr><td><code>&lt;datalist&gt;</code></td><td>Not normally rendered</td><td>Provides suggestions for an input; suggestions do not replace validation.</td></tr>
+		<tr><td><code>&lt;legend&gt;</code></td><td>Fieldset caption</td><td>Caption for a group of related controls inside <code>fieldset</code>.</td></tr>
+	</tbody></table>
+
+	<h2>Document, metadata, scripting, and template elements</h2>
+	<p>These standard elements are essential to HTML but generally are not ordinary visible inline or block content.</p>
+	<table><thead><tr><th>Element</th><th>Usual display</th><th>Purpose</th></tr></thead><tbody>
+		<tr><td><code>&lt;html&gt;</code></td><td>Document root</td><td>Root element of the document; its <code>lang</code> attribute should identify the primary language.</td></tr>
+		<tr><td><code>&lt;head&gt;</code></td><td>Not rendered</td><td>Contains document metadata, title, and linked resources.</td></tr>
+		<tr><td><code>&lt;title&gt;</code></td><td>Not rendered in page</td><td>Sets the title shown in browser tabs, bookmarks, and often search results.</td></tr>
+		<tr><td><code>&lt;base&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;meta&gt;</code></td><td>Not rendered</td><td>Set the base URL, link external resources, and provide metadata such as encoding or viewport settings.</td></tr>
+		<tr><td><code>&lt;style&gt;</code></td><td>Not rendered</td><td>Contains CSS rules for document presentation.</td></tr>
+		<tr><td><code>&lt;script&gt;</code></td><td>Not rendered</td><td>Embeds or links executable code or data; use scripts securely and only when needed.</td></tr>
+		<tr><td><code>&lt;noscript&gt;</code></td><td>Conditional</td><td>Fallback content shown when scripting is disabled or unsupported.</td></tr>
+		<tr><td><code>&lt;template&gt;</code></td><td>Inert / not rendered</td><td>Stores HTML that scripts may later clone and insert into the document.</td></tr>
+		<tr><td><code>&lt;slot&gt;</code></td><td>Web-component dependent</td><td>Placeholder in a custom element's shadow tree where consumer-provided content can be distributed.</td></tr>
+	</tbody></table>
+
+	<h2>Obsolete elements: do not use in new pages</h2>
+	<p>Browsers may retain support for old documents, but these tags are obsolete, deprecated, or nonconforming. Use semantic HTML and CSS instead.</p>
+	<table><thead><tr><th>Element</th><th>Historical display</th><th>Modern approach</th></tr></thead><tbody>
+		<tr><td><code>&lt;acronym&gt;</code></td><td>Inline</td><td>Use <code>abbr</code> for abbreviations and acronyms.</td></tr>
+		<tr><td><code>&lt;applet&gt;</code>, <code>&lt;noembed&gt;</code></td><td>Special / conditional</td><td>Legacy embedded content; use current web technologies and appropriate fallback content.</td></tr>
+		<tr><td><code>&lt;basefont&gt;</code>, <code>&lt;big&gt;</code>, <code>&lt;font&gt;</code>, <code>&lt;tt&gt;</code></td><td>Inline or hidden</td><td>Use CSS for font family, size, and presentation.</td></tr>
+		<tr><td><code>&lt;blink&gt;</code>, <code>&lt;marquee&gt;</code></td><td>Inline/block</td><td>Avoid blinking or scrolling text; motion can be distracting and inaccessible.</td></tr>
+		<tr><td><code>&lt;center&gt;</code></td><td>Block</td><td>Use CSS alignment and layout.</td></tr>
+		<tr><td><code>&lt;dir&gt;</code></td><td>List block</td><td>Use <code>ul</code> or <code>ol</code>.</td></tr>
+		<tr><td><code>&lt;frame&gt;</code>, <code>&lt;frameset&gt;</code>, <code>&lt;noframes&gt;</code></td><td>Special</td><td>Obsolete frame-based page structure; use normal documents and, when needed, <code>iframe</code>.</td></tr>
+		<tr><td><code>&lt;isindex&gt;</code>, <code>&lt;keygen&gt;</code>, <code>&lt;menuitem&gt;</code></td><td>Special / form control</td><td>Use modern labeled forms, buttons, and current authentication methods.</td></tr>
+		<tr><td><code>&lt;listing&gt;</code>, <code>&lt;plaintext&gt;</code>, <code>&lt;xmp&gt;</code></td><td>Block</td><td>Use <code>pre</code> and <code>code</code>, escaping markup where needed.</td></tr>
+		<tr><td><code>&lt;multicol&gt;</code></td><td>Block</td><td>Use CSS multi-column layout.</td></tr>
+		<tr><td><code>&lt;nextid&gt;</code>, <code>&lt;bgsound&gt;</code></td><td>Not rendered</td><td>Historical or nonstandard elements with no appropriate modern use.</td></tr>
+		<tr><td><code>&lt;param&gt;</code></td><td>Not rendered</td><td>Legacy parameter for <code>object</code>; avoid it in new documents.</td></tr>
+		<tr><td><code>&lt;rb&gt;</code>, <code>&lt;rtc&gt;</code></td><td>Ruby-specific</td><td>Use current <code>ruby</code>, <code>rt</code>, and optional <code>rp</code> markup.</td></tr>
+		<tr><td><code>&lt;strike&gt;</code></td><td>Inline</td><td>Use <code>s</code> for no-longer-accurate content or <code>del</code> for document edits.</td></tr>
+	</tbody></table>
+	<p><strong>Scope:</strong> This reference covers HTML, not SVG or MathML vocabularies. Custom elements can define application-specific tags. For precise conformance and browser behavior, consult the current HTML standard.</p>
+</body>
+</html>
