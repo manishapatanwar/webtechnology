@@ -1,0 +1,17 @@
+/* p::first-letter {
+    color:red;
+    font-size: 100px;
+} */
+
+p::first-line{
+    color:blue; 
+}
+
+p::before{
+   content:"😊😊😊";
+}
+
+p::after {
+    content: "thanking you";
+    color: rgb(219, 106, 13);
+}
