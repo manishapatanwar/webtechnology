@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            height: 120px;
+            border: 5px solid red;
+
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        #top {
+            height: 43px;
+            /* border: 5px solid red; */
+            margin: 5px;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+
+            #top-left {
+                width: 80px;
+                height: 30px;
+                background-color: rgb(255, 229, 31);
+                border-radius: 5px;
+                margin: 5px;
+                padding: 2px 15px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            #top-right {
+                width: 70px;
+                height: 30px;
+                background-color: rgb(223, 223, 218);
+                border-radius: 5px;
+                margin: 5px;
+                padding: 2px 15px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        #bottom {
+            height: 43px;
+            /* border: 5px solid red; */
+            margin: 5px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            #bottom-left {
+                width: 80%;
+                /* border: 5px solid red; */
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                input {
+                    width: 95%;
+                    border-color: blue;
+                    padding: 6px 4px 6px 35px;
+                    border-radius: 5px;
+                    
+
+                }
+
+                svg{
+                    position: absolute;
+                    padding-left: 8px;
+                }
+
+            }
+
+            #bottom-right {
+                width: 20%;
+                display: flex;
+                justify-content: space-evenly;
+                align-items: center;
+
+                div {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+
+            }
+        }
+    </style>
+
+</body>
+<header>
+    <nav>
+        <div id="top">
+            <div id="top-left">
+                <img class="icon" src="https://rukminim1.flixcart.com/fk-p-flap/26/22/image/d2ecfddf891a3922.png"
+                    alt="">
+                <span>Flipkart</span>
+            </div>
+            <div id="top-right">
+                <img class="icon" src="https://rukminim1.flixcart.com/fk-p-flap/58/44/image/7ab4040af860941d.png"
+                    alt="">
+                <span>Travel</span>
+            </div>
+
+        </div>
+
+        <div id="bottom">
+
+            <div id="bottom-left">
+                <input type="search" placeholder="Search for Products, Brands and More" name="" id="">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+            </div>
+            <div id="bottom-right">
+                <div>
+                    <img class="icon"
+                        src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/profile-5651fd.svg"
+                        alt="">
+                    <a href="">Login</a>
+                </div>
+                <div>
+                    <a href="">More</a>
+                </div>
+                <div>
+                    <img class="icon"
+                        src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/header_cart_v4-9bfc95.svg"
+                        alt="">
+                    <a href="">Cart</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+</header>
+</body>
+
+</html>

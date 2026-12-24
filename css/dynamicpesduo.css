@@ -1,0 +1,63 @@
+h1{
+    text-align: center;
+    text-transform: capitalize;
+    color:blue;
+}
+
+body{
+    background-color: lightgoldenrodyellow;
+}
+
+a{
+    text-decoration: none;
+    color: blue;
+    font-size: 50px;
+    font-weight: bolder;
+}
+
+a:link{
+    color: yellow;
+}
+
+a:visited{
+    color: red;
+}
+
+a:hover{
+    color: brown;
+}
+
+a:active{
+    color: greenyellow;
+}
+
+div{
+    width: 200px;
+    height: 100px;
+    background-color: brown;
+    transition: all 0.02s linear;
+    position: absolute;
+    top: 200px;
+    left: 400px;
+   /* transform: rotate(40deg);*/
+}
+
+div:hover{
+    background-color: blue;
+    cursor: pointer;
+    /* border-radius: 50%;
+     font-size: 100px; */
+
+    transform: rotate(-360deg);
+    transform: scalex(3);
+    transform: scaley(2);
+    transform: scale(3,2);
+
+    transform: translatex(-300px);
+    transform: translatey(-300px);
+    transform: translate(-300px,300px);
+
+    transform: skewx(-150deg);
+    transform: skewy(-150deg);
+    transform: skew(150deg,150deg);
+}

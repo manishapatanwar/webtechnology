@@ -1,0 +1,84 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} */
+
+html {
+    border: 5px solid rgb(11, 11, 236);
+}
+
+body {
+    /* position: relative; */
+    border: 5px solid rgb(244, 8, 8);
+}
+
+main {
+    /* height: 500px; */
+    background-color: lightgoldenrodyellow;
+    border: 5px solid black;
+    /* display: flex;
+    justify-content: space-around;
+    align-items: center; */
+    /* position: relative; */
+
+}
+
+#relative {
+    height: 100px;
+    width: 100px;
+    background-color: black;
+    border: 5px solid rgb(231, 77, 11);
+    color: lightgoldenrodyellow;
+    position: relative;
+    top: 300px;
+    text-align: center;
+    line-height: 100px;
+}
+
+#absolute {
+    height: 100px;
+    width: 100px;
+    background-color: black;
+    border: 5px solid red;
+    color: lightgoldenrodyellow;
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: center;
+    line-height: 100px;
+
+    /* left: 100px; */
+    
+}
+
+#fixed {
+    height: 50px;
+    width: 50px;
+    background-color: black;
+    border: 5px solid rgb(11, 135, 251);
+    color: lightgoldenrodyellow;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    text-align: center;
+    line-height: 50px;
+    /* top: 0; */
+    /* left: 200px; */
+
+    border-radius: 50%;
+
+}
+
+#sticky {
+    height: 100px;
+    width: 100px;
+    background-color: black;
+    border: 5px solid rgb(188, 188, 8);
+    position: sticky;
+    color: aliceblue;
+    text-align: center;
+    line-height: 100px;
+    top: 0;
+
+}

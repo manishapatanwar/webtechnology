@@ -7,7 +7,7 @@
 body {
 
     width: 100vw;
-    height: 100vh;
+    /* height: 500vh; */
 
     /* 1. background-image */
     /* background-image: url("https://www.manishapatanwar.com/images/logo.png"); */
@@ -45,10 +45,86 @@ body {
 
 }
 
-body{
+p {
     /* background: color image repeat attachment position size  */
     /* background: red; */
-    background: url("https://www.manishapatanwar.com/images/logo.png") no-repeat scroll center/ 100vw 100vh;
+    background: url("https://images.unsplash.com/photo-1797082240964-174849a77a02?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") no-repeat scroll top / 100vw 100%;
 
     /* Hi */
+}
+
+div {
+    width: 100px;
+    height: 100px;
+    background: no-repeat scroll center/ 100px 100px;
+}
+
+.div1 {
+    background-image: url("https://www.manishapatanwar.com/images/logo.png")
+}
+
+.div2 {
+    background-image: url("https://images.unsplash.com/photo-1796666409672-cfd21b49f314?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+}
+
+.div3 {
+    background-image: url("https://plus.unsplash.com/premium_photo-1676049461404-f9e81e200860?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+}
+
+.div4 {
+    background-image: url("https://plus.unsplash.com/premium_photo-1796972771289-46c9e53072ed?q=80&w=415&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+}
+.div5 {
+    background-image: url("https://plus.unsplash.com/premium_photo-1794440834864-4bd7d593db02?q=80&w=919&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+
+
+
+}
+.div6{
+    background-image: url(https://plus.unsplash.com/premium_photo-1796916950084-af1954dd5bc3?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+
+
+}
+.div7{
+    background-image: url(https://images.unsplash.com/photo-1793735251643-a8c215c8fbdf?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+
+}
+.div8{
+    background-image: url(https://media.istockphoto.com/id/1982482150/photo/closeup-of-a-beautiful-water-liliy-plant-underwater-in-a-pond-on-a-rainy-summer-day-nature.jpg?s=612x612&w=0&k=20&c=tLVO8nWdi3DSUMtaza27bBXfR-mv4bGdtc--Vvhn55g=);
+}
+.div9{
+    background-image: url(https://images.unsplash.com/photo-1745176593058-488287a95dbd?q=80&w=455&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div10{
+    background-image: url(https://images.unsplash.com/photo-1796570582769-615405536624?q=80&w=390&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div11{
+    background-image: url(https://plus.unsplash.com/premium_photo-1731329153274-36c9e7cdf317?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div12{
+    background-image: url(https://plus.unsplash.com/premium_photo-1796756293332-e7f025648d22?q=80&w=415&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div13{
+    background-image: url(https://images.unsplash.com/photo-1775007872407-1d4affe09cec?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div14{
+    background-image: url(https://plus.unsplash.com/premium_photo-1796869620100-fcdfca8f023c?q=80&w=725&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div15{
+    background-image: url(https://images.unsplash.com/photo-1793093525470-42a5255958d0?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div16{
+    background-image: url(https://plus.unsplash.com/premium_photo-1794694580108-41c4bdf399d8?q=80&w=866&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div17{
+    background-image: url(https://plus.unsplash.com/premium_photo-1795219846705-9a094c36451f?q=80&w=907&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div18{
+    background-image: url(https://images.unsplash.com/photo-1796390201775-9e0b60dba763?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+.div19{
+    background: url(https://media.istockphoto.com/id/1982482150/photo/closeup-of-a-beautiful-water-liliy-plant-underwater-in-a-pond-on-a-rainy-summer-day-nature.jpg?s=612x612&w=0&k=20&c=tLVO8nWdi3DSUMtaza27bBXfR-mv4bGdtc--Vvhn55g=);
+}
+.div20{
+    background-image: url(https://media.istockphoto.com/id/1982482150/photo/closeup-of-a-beautiful-water-liliy-plant-underwater-in-a-pond-on-a-rainy-summer-day-nature.jpg?s=612x612&w=0&k=20&c=tLVO8nWdi3DSUMtaza27bBXfR-mv4bGdtc--Vvhn55g=);
 }
