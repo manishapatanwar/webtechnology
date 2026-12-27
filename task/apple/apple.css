@@ -1,3 +1,9 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 nav {    
     background-color:#f1f1f3;
     color: black;
@@ -13,7 +19,7 @@ nav {
 }
 
 .top input{
-    width: 350px;
+    width: 50%;
     height: 40px;
     border: none;
     padding: 10px;
@@ -26,7 +32,7 @@ nav {
     color: white;
     border: none;
     border-radius: 10px;
-    padding: 12px 25px;
+    padding: 12px 20px;
     font-size: 15px;
     
 }
@@ -57,25 +63,34 @@ nav {
 
 }
 
+#logo{
+    height: 25px;
+
+}
+
 main {
     background-color: #f5f5f7;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
     text-align: center;
-    height: 660px;
+    /* height: 660px; */
 }
 
-#image{
+#hero{
     text-align: center;
-    padding-top: 20px;
+    padding-top: 30px;
 }
 
-#image img{
-    width: 200px;
-    height: 250px;
+#hero img{
+    width: 140px;
+    height: 140px;
     object-fit: contain;
+    /* mix-blend-mode: multiply; */
+
+    &:hover{
+        transform: scale(1.1);
+    }
 }
+
+
 
 #two {
     font-size: 58px;
@@ -85,21 +100,22 @@ main {
     margin-bottom: 10px;
 }
 
-#image h2{
+#hero h2{
     font-size: 25px;
     font-weight: normal;
     color: #1d1d1f;
     margin-bottom: 20px;
 }
 
-#image h2{
+#hero h2{
     font-size: 25px;
     font-weight: normal;
     color: #1d1d1f;
     margin-bottom: 20px;
+    
 }
 
-#image button{
+#hero button{
     background-color: #0071e3;
     color: white;
     border: none;

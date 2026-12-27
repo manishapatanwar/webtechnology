@@ -1,0 +1,24 @@
+main>h1 {
+    color: red;
+    background-color: black;
+}
+
+main>h1:first-child {
+    color: aqua;
+    background-color: blue;
+}
+
+main>h1:last-child {
+    color: greenyellow;
+    background-color: black;
+}
+
+main>h1:nth-child(2) {
+    color: hotpink; 
+    background-color: black;
+
+}
+body>main :nth-child(2)>h1{
+    color: blue;
+    background-color: brown;
+}
