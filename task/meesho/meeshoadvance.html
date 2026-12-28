@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        nav {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            border-bottom: 1px solid black;
+
+        }
+
+        .left {
+            width: 20%;
+            display: flex;
+            justify-content: space-evenly;
+
+        }
+
+        .logo {
+            font-size: 45px;
+            font-weight: bold;
+            color: rgb(150, 5, 39);
+        }
+
+        .right {
+            width: 80%;
+            text-align: end;
+
+        }
+
+        input {
+            width: 55%;
+            margin-right: 10px;
+            padding: 4px 10px;
+            border: 1px solid blue;
+            border-radius: 4px;
+            font-size: 16px;
+            color: rgb(150, 5, 39);
+
+
+        }
+
+        .right a {
+            padding: 0 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .desktop-header {
+            height: 40px;
+            width: 100%;
+            border-bottom: 1px solid black;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+
+        }
+
+        .desktop-header a {
+            color: rgb(150, 5, 39);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            position: absolute;
+            top: 170px;
+            right: 100px;
+            color: white;
+            font-size: 30px;
+            line-height: 60px;
+
+        }
+
+
+        .button {
+            border: none;
+            border-radius: 3px;
+            width: 140px;
+            line-height: 40px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 22px;
+            padding: 7px 20px;
+            text-decoration: none;
+            color: rgb(26, 2, 2);
+            background-color: white;
+
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            background: rgb(0 0 0 / 55%);
+        }
+
+        .popup:target {
+            display: flex;
+        }
+
+        .popup-content {
+            position: relative;
+            width: min(90%, 380px);
+            padding: 32px;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            color: #960527;
+            font-size: 24px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">
+                <div class="logo">meesho</div>
+            </div>
+            <div class="right">
+                <input type="text" placeholder="Search by keyword or Product ID">
+                <a href="#popup">Become a Supplier</a>
+                <a href="#popup">Investor</a>
+                <a href="#popup">Profile</a>
+                <a href="#popup">Cart</a>
+            </div>
+
+        </nav>
+    </header>
+    <header class="desktop-header">
+
+        <a href="#popup">Popular</a>
+        <a href="#popup">Kurti, Saree & Lehenga</a>
+        <a href="#popup">Women Western</a>
+        <a href="#popup">Lingerie</a>
+        <a href="#popup">Men</a>
+        <a href="#popup">Kids & Toys</a>
+        <a href="#popup">Home & Kitchen</a>
+        <a href="#popup">Beauty & Health</a>
+        <a href="#popup">Jewellery & Accessories</a>
+        <a href="#popup">Bags</a>
+    </header>
+
+    <img src="https://images.meesho.com/images/marketing/1787227877932.webp" alt="" width="100%">
+
+    <section class="hero">
+        <div class="text">Smart Shopping</div>
+        <div class="text">Trusted by Millions</div>
+        <a class="button" href="#popup">Shop Now</a>
+    </section>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <a class="popup-close" href="#" aria-label="Close popup">&times;</a>
+            <h2>Welcome to Meesho</h2>
+            <p>You clicked a link.</p>
+        </div>
+    </div>
+</body>
+
+</html>

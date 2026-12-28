@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        nav {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            border-bottom: 1px solid black;
+
+        }
+
+        .left {
+            width: 20%;
+            display: flex;
+            justify-content: space-evenly;
+
+        }
+
+        .logo {
+            font-size: 45px;
+            font-weight: bold;
+            color: rgb(150, 5, 39);
+        }
+
+        .right {
+            width: 80%;
+            text-align: end;
+
+        }
+
+        input {
+            width: 55%;
+            margin-right: 10px;
+            padding: 4px 10px;
+            border: 1px solid blue;
+            border-radius: 4px;
+            font-size: 16px;
+            color: rgb(150, 5, 39);
+
+
+        }
+
+        .right a {
+            padding: 0 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .desktop-header {
+            height: 40px;
+            width: 100%;
+            border-bottom: 1px solid black;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+
+        }
+
+        .desktop-header a {
+            color: rgb(150, 5, 39);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero{
+            position: absolute;
+            top: 170px;
+            right: 100px;
+            color: white;
+            font-size: 30px;
+            line-height: 60px;
+
+        }
+
+
+        .button{
+            border: none;
+            border-radius: 3px;
+            width: 140px;
+            line-height: 40px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 22px;
+            padding: 7px 20px;
+            text-decoration: none;
+            color: rgb(26, 2, 2);
+            background-color: white;
+
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">
+                <div class="logo">meesho</div>
+            </div>
+            <div class="right">
+                <input type="text" placeholder="Search by keyword or Product ID">
+                <a href="">Become a Supplier</a>
+                <a href="">Investor</a>
+                <a href="">Profile</a>
+                <a href="">Cart</a>
+            </div>
+
+        </nav>
+    </header>
+    <header class="desktop-header">
+
+        <a href="">Popular</a>
+        <a href="">Kurti, Saree & Lehenga</a>
+        <a href="">Women Western</a>
+        <a href="">Lingerie</a>
+        <a href="">Men</a>
+        <a href="">Kids & Toys</a>
+        <a href="">Home & Kitchen</a>
+        <a href="">Beauty & Health</a>
+        <a href="">Jewellery & Accessories</a>
+        <a href="">Bags</a>
+    </header>
+
+    <img src="https://images.meesho.com/images/marketing/1787227877932.webp" alt="" width="100%">
+    
+    <section class="hero">
+        <div class="text">Smart Shopping</div>
+        <div class="text">Trusted by Millions</div>
+        <a class="button" href="">Shop Now</a>
+    </section> 
+</body>
+
+</html>
